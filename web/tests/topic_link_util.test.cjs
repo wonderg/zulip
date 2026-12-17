@@ -133,7 +133,7 @@ run_test("stream_topic_link_syntax_test", () => {
 
     assert.equal(
         topic_link_util.get_stream_topic_link_syntax("$$MONEY$$", ""),
-        "[#&#36;&#36;MONEY&#36;&#36; > translated: general chat](#narrow/channel/6/topic/)",
+        "[#&#36;&#36;MONEY&#36;&#36; > *translated: general chat*](#narrow/channel/6/topic/)",
     );
 
     assert.equal(
@@ -143,7 +143,7 @@ run_test("stream_topic_link_syntax_test", () => {
 
     assert.equal(
         topic_link_util.get_fallback_markdown_link("Sweden", "", 123),
-        "[#Sweden > translated: general chat @ 💬](#narrow/channel/1-Sweden/topic//near/123)",
+        "[#Sweden > *translated: general chat* @ 💬](#narrow/channel/1-Sweden/topic//near/123)",
     );
 
     // Only for full coverage of the module.

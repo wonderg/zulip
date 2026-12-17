@@ -537,6 +537,12 @@
       "expected_output": "<p><a href=\"https://github.com\">https://github.com</a></p>"
     },
     {
+      "name": "empty_topic_fallback_link",
+      "input": "[#channel > *general chat* @ 💬](#narrow/channel/1-channel/topic//near/123)",
+      "expected_output": "<p><a href=\"#narrow/channel/1-channel/topic//near/123\">#channel &gt; <em>general chat</em> @ 💬</a></p>",
+      "marked_expected_output": "<p><a href=\"#narrow/channel/1-channel/topic//near/123\">#channel &gt; <em>general chat</em> @ <span aria-label=\"umm\" class=\"emoji emoji-1f4ac\" role=\"img\" title=\"umm\">:umm:</span></a></p>"
+    },
+    {
       "name": "link_with_space_in_url",
       "input": "[foo](<http://example.com/a b>)",
       "expected_output": "<p><a href=\"http://example.com/a%20b\">foo</a></p>"

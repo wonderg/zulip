@@ -2039,9 +2039,18 @@ class LinkInlineProcessor(markdown.inlinepatterns.LinkInlineProcessor):
         if not el.text or not el.text.strip():
             el.text = href
 
-        # Prevent linkifiers from running on the content of a Markdown link, breaking up the link.
-        # This is a monkey-patch, but it might be worth sending a version of this change upstream.
-        el.text = markdown.util.AtomicString(el.text)
+        # A fallback topic link uses a single emphasis span for the empty
+        # topic label. Keep each fragment atomic so linkifiers cannot create
+        # another link inside this one.
+        label = re.fullmatch(r"(#[^*\n]+ > )\*([^*\n]+)\*( @ 💬)?", el.text)
+        if label:
+            el.text = markdown.util.AtomicString(label[1])
+            topic = Element("em")
+            topic.text = markdown.util.AtomicString(label[2])
+            topic.tail = markdown.util.AtomicString(label[3] or "")
+            el.append(topic)
+        else:
+            el.text = markdown.util.AtomicString(el.text)
 
         return el
 

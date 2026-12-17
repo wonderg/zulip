@@ -48,8 +48,9 @@ def get_message_link_label(
     text = f"#{escape(stream_name)}"
     if topic_name is not None:
         if topic_name == "":
-            topic_name = Message.EMPTY_TOPIC_FALLBACK_NAME
-        text += f" > {escape(topic_name)}"
+            text += f" > *{escape(Message.EMPTY_TOPIC_FALLBACK_NAME)}*"
+        else:
+            text += f" > {escape(topic_name)}"
 
     if message_id is not None:
         text += " @ 💬"

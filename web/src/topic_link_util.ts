@@ -59,6 +59,11 @@ export function html_escape_markdown_syntax_characters(text: string): string {
     );
 }
 
+function markdown_topic_label(topic_name: string, display_name: string): string {
+    const escaped = html_escape_markdown_syntax_characters(display_name);
+    return topic_name === "" ? `*${escaped}*` : escaped;
+}
+
 export function get_topic_link_content_with_stream_name(opts: {
     stream_name: string;
     topic_name: string | undefined;
@@ -96,13 +101,13 @@ function _get_topic_link_content(opts: {
         const topic_display_name = util.get_final_topic_display_name(topic_name);
         if (message_id !== undefined) {
             return {
-                label_text_markdown: `#${escape(stream_name)} > ${escape(topic_display_name)} @ 💬`,
+                label_text_markdown: `#${escape(stream_name)} > ${markdown_topic_label(topic_name, topic_display_name)} @ 💬`,
                 label_text_plain: `#${stream_name} > ${topic_display_name} @ 💬`,
                 url: `${stream_topic_url}/near/${message_id}`,
             };
         }
         return {
-            label_text_markdown: `#${escape(stream_name)} > ${escape(topic_display_name)}`,
+            label_text_markdown: `#${escape(stream_name)} > ${markdown_topic_label(topic_name, topic_display_name)}`,
             label_text_plain: `#${stream_name} > ${topic_display_name}`,
             url: stream_topic_url,
         };
@@ -159,7 +164,7 @@ export function get_stream_topic_link_syntax(
             const stream_topic_url = hash_util.by_stream_topic_url(stream.stream_id, topic_name);
             const topic_display_name = util.get_final_topic_display_name(topic_name);
             const escape = html_escape_markdown_syntax_characters;
-            const label = `#${escape(stream_name)} > ${escape(topic_display_name)}`;
+            const label = `#${escape(stream_name)} > ${markdown_topic_label(topic_name, topic_display_name)}`;
             return as_markdown_link_syntax(label, `${stream_topic_url}/with/${message_id}`);
         }
         return get_fallback_markdown_link(stream_name, topic_name);

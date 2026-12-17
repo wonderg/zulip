@@ -88,7 +88,7 @@ class TestTopicLinkUtil(ZulipTestCase):
         )
         self.assertEqual(
             get_stream_topic_link_syntax(sweden_id, "Sw*den", ""),
-            f"[#Sw&#42;den > general chat](#narrow/channel/{sweden_id}-Sw.2Aden/topic/)",
+            f"[#Sw&#42;den > *general chat*](#narrow/channel/{sweden_id}-Sw.2Aden/topic/)",
         )
 
     def test_message_link_syntax(self) -> None:
@@ -107,5 +107,5 @@ class TestTopicLinkUtil(ZulipTestCase):
         )
         self.assertEqual(
             get_message_link_syntax(sweden_id, "Sw*den", "", 123),
-            f"[#Sw&#42;den > general chat @ 💬](#narrow/channel/{sweden_id}-Sw.2Aden/topic//near/123)",
+            f"[#Sw&#42;den > *general chat* @ 💬](#narrow/channel/{sweden_id}-Sw.2Aden/topic//near/123)",
         )
