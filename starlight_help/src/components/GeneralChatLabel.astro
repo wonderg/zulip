@@ -1,0 +1,9 @@
+---
+// Starlight escapes titles and sidebar labels as plain text. Add emphasis
+// only to the rendered label, leaving search and page metadata unchanged.
+const html = await Astro.slots.render("default");
+---
+
+<Fragment
+    set:html={html.replaceAll(/>“General chat” (topic|channels)</g, ">“<em>General chat</em>” $1<")}
+/>

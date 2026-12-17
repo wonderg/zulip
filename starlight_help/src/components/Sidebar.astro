@@ -1,8 +1,12 @@
 ---
 import DefaultSidebar from "@astrojs/starlight/components/Sidebar.astro";
+
+import GeneralChatLabel from "./GeneralChatLabel.astro";
 ---
 
-<DefaultSidebar />
+<GeneralChatLabel>
+    <DefaultSidebar />
+</GeneralChatLabel>
 
 <script is:inline>
     const scrollSelectedItemIntoView = () => {
